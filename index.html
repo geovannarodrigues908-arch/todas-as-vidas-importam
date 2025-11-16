@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cores da Igualdade e Liberdade</title>
+    <style>
+        /* ESTILOS CSS */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #6c5ce7;
+            margin-bottom: 20px;
+        }
+
+        /* Controles (Paleta, Tamanho do Pincel) */
+        .controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 550px; /* Alinha com a largura do canvas */
+        }
+
+        .color-palette {
+            display: flex;
+            flex-wrap: wrap; /* Permite que as cores quebrem a linha */
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            width: 100%;
+        }
+
+        .color-swatch {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: transform 0.1s, border-color 0.2s;
+        }
+
+        .color-swatch.selected {
+            border-color: #6c5ce7;
+            transform: scale(1.1);
+        }
+        
+        .brush-size-control {
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            color: #6c5ce7;
+        }
+
+        #brushSize {
+            width: 150px;
+        }
+
+        /* Canvas */
+        #coloringCanvas {
+            border: 5px solid #6c5ce7;
+            background-color: white;
+            cursor: crosshair; /* Cursor de pintura */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Mensagem abaixo do desenho */
+        .drawing-caption {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+            margin-top: 25px;
+            text-align: center;
+            max-width: 500px;
+            line-height: 1.5;
+        }
+
+        /* Botões de Ação */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            background-color: #00b894; /* Verde */
+            color: white;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button.clear-button {
+            background-color: #ff7675; /* Vermelho claro para Limpar */
+        }
+        button.clear-button:hover {
+            background-color: #e15c5b;
+        }
+
+        button:hover {
+            background-color: #00997a;
+        }
+
+        /* Mensagem Final */
+        #finalMessage {
+            margin-top: 30px;
+            font-size: 1.6em; /* Aumenta o tamanho da fonte */
+            color: #d63031; /* Vermelho vibrante */
+            font-weight: bold;
+            display: none;
+            text-align: center;
+            max-width: 700px; /* Limita a largura para melhor leitura */
+            line-height: 1.5;
+            padding: 15px;
+            border: 2px solid #d63031;
+            border-radius: 10px;
+            background-color: #ffebee; /* Fundo suave para destaque */
+            box-shadow: 0 5px 15px rgba(214, 4
